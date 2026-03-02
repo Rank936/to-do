@@ -3,19 +3,61 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Simple To-Do App</title>
+    <title>ToDo</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="container">
-        <h1>To-Do App</h1>
-        <div class="task-input">
-            <input type="text" id="taskTitle" placeholder="Task Title">
-            <input type="text" id="taskDescription" placeholder="Task Description">
-            <button id="addButton">Add Task</button>
+    <!-- Login/Registration Page -->
+    <div id="authPage" class="auth-page">
+        <div class="auth-container">
+            <h1>Welcome</h1>
+            
+            <!-- Login Form -->
+            <div id="loginForm" class="form-container active">
+                <h2>Login</h2>
+                <input type="email" id="loginEmail" placeholder="Email" required>
+                <input type="password" id="loginPassword" placeholder="Password" required>
+                <button onclick="handleLogin()">Login</button>
+                <p>Don't have an account? <span onclick="toggleForms()" class="toggle-link">Register</span></p>
+            </div>
+
+            <!-- Registration Form -->
+            <div id="registerForm" class="form-container">
+                <h2>Register</h2>
+                <input type="email" id="registerEmail" placeholder="Email" required>
+                <input type="password" id="registerPassword" placeholder="Password" required>
+                <input type="password" id="registerConfirm" placeholder="Confirm Password" required>
+                <button onclick="handleRegister()">Register</button>
+                <p>Already have an account? <span onclick="toggleForms()" class="toggle-link">Login</span></p>
+            </div>
         </div>
-        <ul id="taskList"></ul>
     </div>
+
+    <!-- Todo Page -->
+    <div id="todoPage" class="todo-page hidden">
+        <div class="todo-container">
+            <div class="todo-header">
+                <h1>My Tasks</h1>
+                <p class="todo-description">Keep track of your daily tasks and stay organized</p>
+            </div>
+
+            <div class="user-info">
+                <span id="userEmail"></span>
+                <button onclick="handleLogout()">Logout</button>
+            </div>
+
+            <div class="todo-input-section">
+                <div class="input-group">
+                    <input type="text" id="todoTitle" placeholder="Task title..." required>
+                    <input type="text" id="todoDescription" placeholder="Task description..." required>
+                </div>
+                <button onclick="addTodo()">Add</button>
+            </div>
+
+            <ul id="todoList" class="todo-list"></ul>
+        </div>
+    </div>
+
     <script src="script.js"></script>
 </body>
 </html>
